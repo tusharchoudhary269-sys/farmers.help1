@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- ✅ Add this line below -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>Farmer Crop Helper</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <header>
+  <!-- Animated Elements -->
+  <img src="https://cdn-icons-png.flaticon.com/512/414/414927.png" class="cloud" alt="cloud" />
+  <img src="https://cdn-icons-png.flaticon.com/512/414/414927.png" class="cloud" alt="cloud" />
+  <img src="https://cdn-icons-png.flaticon.com/512/414/414927.png" class="cloud" alt="cloud" />
+
+  <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" class="bird" alt="bird" />
+  <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" class="bird" alt="bird" />
+
+  <img src="https://cdn-icons-png.flaticon.com/512/3097/3097005.png" class="tractor" alt="tractor" />
+
+  <!-- Existing Header Text -->
+  <h1>🌾 Farmer Crop Helper</h1>
+  <p>Helping farmers choose the best crops for their soil and weather</p>
+</header>
+
+    <h1>🌾 Farmer Crop Helper</h1>
+    <p>Helping farmers choose the best crops for their soil and weather</p>
+  </header>
+
+  <main>
+    <section class="input-section">
+      <div class="input-box">
+        <label for="soil">Soil Type:</label>
+        <select id="soil">
+          <option value="">Select Soil</option>
+          <option value="alluvial">Alluvial</option>
+          <option value="black">Black</option>
+          <option value="red">Red</option>
+          <option value="laterite">Laterite</option>
+          <option value="arid">Arid</option>
+        </select>
+      </div>
+
+      <div class="input-box">
+        <label for="temperature">Temperature (°C):</label>
+        <input type="number" id="temperature" placeholder="Enter temperature" />
+      </div>
+
+      <div class="input-box">
+        <label for="rainfall">Rainfall (mm):</label>
+        <input type="number" id="rainfall" placeholder="Enter rainfall" />
+      </div>
+
+      <div class="input-box">
+        <label for="season">Season:</label>
+        <select id="season">
+          <option value="">Select Season</option>
+          <option value="summer">Summer</option>
+          <option value="monsoon">Monsoon</option>
+          <option value="winter">Winter</option>
+        </select>
+      </div>
+
+      <button id="recommend-btn">Get Recommendation 🌱</button>
+    </section>
+
+    <section id="result">
+      <h2>Recommended Crops:</h2>
+      <div id="crop-list"></div>
+    </section>
+    <!-- 🌾 Mandi Price Section -->
+<section class="mandi">
+  <h2>📈 Mandi Prices</h2>
+  <p>Check the latest mandi prices for different crops.</p>
+
+  <div class="mandi-inputs">
+    <select id="mandiCrop">
+      <option value="">Select Crop</option>
+      <option value="wheat">Wheat</option>
+      <option value="rice">Rice</option>
+      <option value="cotton">Cotton</option>
+      <option value="maize">Maize</option>
+      <option value="pulses">Pulses</option>
+    </select>
+
+    <select id="mandiLocation">
+      <option value="">Select Location</option>
+      <option value="delhi">Delhi</option>
+      <option value="punjab">Punjab</option>
+      <option value="haryana">Haryana</option>
+      <option value="maharashtra">Maharashtra</option>
+      <option value="up">Uttar Pradesh</option>
+    </select>
+
+    <button onclick="getMandiPrice()">Get Price</button>
+  </div>
+
+  <div class="mandi-output">
+    <table id="mandiTable">
+      <thead>
+        <tr>
+          <th>Crop</th>
+          <th>Location</th>
+          <th>Price (₹/Quintal)</th>
+          <th>Mandi Name</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- JS will fill this -->
+      </tbody>
+    </table>
+    <p id="mandiMessage"></p>
+  </div>
+</section>
+
+<section id="subsidy" class="subsidy-section">
+  <h2>🌱 Government Subsidies for Farmers</h2>
+
+  <div class="subsidy-container">
+    <div class="subsidy-inputs">
+      <label for="state">Select Your State:</label>
+      <select id="state">
+        <option value="">-- Select State --</option>
+        <option value="delhi">Delhi</option>
+        <option value="punjab">Punjab</option>
+        <option value="haryana">Haryana</option>
+        <option value="maharashtra">Maharashtra</option>
+        <option value="up">Uttar Pradesh</option>
+        <option value="mp">Madhya Pradesh</option>
+      </select>
+
+      <label for="schemeType">Select Scheme Type:</label>
+      <select id="schemeType">
+        <option value="">-- Select Type --</option>
+        <option value="crop">Crop Subsidy</option>
+        <option value="equipment">Equipment Subsidy</option>
+        <option value="insurance">Crop Insurance</option>
+        <option value="irrigation">Irrigation Subsidy</option>
+      </select>
+
+      <button onclick="getSubsidy()">Check Subsidy</button>
+    </div>
+
+    <div id="subsidyResult" class="subsidy-result"></div>
+  </div>
+</section>
+<div class="container">
+    <h1>Live Weather Forecast (Moving Average)</h1>
+    <div class="search">
+      <input id="city" placeholder="City name (e.g. Mumbai)" />
+      <button id="btn">Get Weather</button>
+    </div>
+
+    <div id="current" class="card"></div>
+    <div id="forecast" class="card"></div>
+    <div id="predictions" class="card"></div>
+  </div>
+
+<section class="shop-section">
+  <h2>Buy Farming Equipments</h2>
+
+  <div class="product-grid">
+
+    <div class="product-card">
+      <img src="peswticides.webp" alt="Pesticide">
+      <h3>Bayer Confidor Pesticide</h3>
+      <p>₹449 – Crop protection</p>
+      <a href="https://www.amazon.in/s?k=pesticide+for+plants+home+garden&crid=2QGWXA1AZ5HRC&sprefix=pesti%2Caps%2C328&ref=nb_sb_ss_mvt-t11-ranker_ci_hl-bn-left_1_5" target="_blank" class="buy-btn">Buy on Amazon</a>
+    </div>
+
+    <div class="product-card-1">
+      <img src="pump2.jpg" alt="Sprayer">
+      <h3>Battery Sprayer Pump</h3>
+      <p>₹2,299 – Flipkart bestseller</p>
+      <a href="https://www.flipkart.com/search?q=pump+for+farming&sid=h1m%2Cum7%2Ci06%2Cchn&as=on&as-show=on&otracker=AS_QueryStore_OrganicAutoSuggest_1_12_na_na_na&otracker1=AS_QueryStore_OrganicAutoSuggest_1_12_na_na_na&as-pos=1&as-type=RECENT&suggestionId=pump+for+farming%7CGarden+Sprayers&requestId=f4ae8ab0-8ff6-4995-a1fd-d53e178f1c29&as-searchtext=pump%20for%20far" target="_blank" class="buy-btn">Buy on Flipkart</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- Farmer to Government Marketplace -->
+<section class="market-section">
+  <h2>Sell Your Products Directly to Government</h2>
+
+  <p class="market-desc">
+    Farmers can list their crops and agricultural products here and directly connect 
+    with government procurement centres.
+  </p>
+
+  <div class="market-form">
+    <input type="text" id="farmerName" placeholder="Farmer Name">
+    <input type="text" id="productName" placeholder="Product Name (Wheat, Rice, etc.)">
+    <input type="number" id="quantity" placeholder="Quantity (in KG)">
+    <input type="number" id="price" placeholder="Expected Price per KG (₹)">
+    <button onclick="submitProduct()">Submit Product</button>
+  </div>
+
+  <h3>Submitted Products</h3>
+  <div id="productList"></div>
+</section>
+
+
+
+
+    <!-- 💬 Chatbot Section -->
+<section class="chatbot-section">
+  <h2>Ask Our AI Chatbot 🤖</h2>
+  <div class="chat-container">
+    <div id="chat-box" class="chat-box"></div>
+    <div class="chat-input-area">
+      <input type="text" id="userInput" placeholder="Type your message..." />
+      <button id="sendBtn">Send</button>
+    </div>
+  </div>
+</section>
+
+  </main>
+
+  <footer>
+    <p>© 2025 Farmer Crop Helper | Designed by Tushar</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
